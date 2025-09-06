@@ -1,0 +1,127 @@
+edition = "2023";
+
+package judgec;
+import "google/protobuf/go_features.proto";
+import "google/protobuf/timestamp.proto";
+
+option features.field_presence = IMPLICIT;
+option go_package = "github.com/zhouyusd/judgec";
+option features.(pb.go).api_level = API_OPAQUE;
+
+message Response {
+  message FileError {
+    enum ErrorType {
+      CopyInOpenFile = 0;
+      CopyInCreateFile = 1;
+      CopyInCopyContent = 2;
+
+      CopyOutOpen = 3;
+      CopyOutNotRegularFile = 4;
+      CopyOutSizeExceeded = 5;
+      CopyOutCreateFile = 6;
+      CopyOutCopyContent = 7;
+
+      CollectSizeExceeded = 8;
+
+      Symlink = 9;
+    }
+    string name = 1;
+    ErrorType type = 2;
+    string message = 3;
+  }
+
+  message Result {
+    enum StatusType {
+      Invalid = 0;
+      Accepted = 1;
+      WrongAnswer = 2;      // Not used
+      PartiallyCorrect = 3; // Not used
+      MemoryLimitExceeded = 4;
+      TimeLimitExceeded = 5;
+      OutputLimitExceeded = 6;
+      FileError = 7;
+      NonZeroExitStatus = 8;
+      Signalled = 9;
+      DangerousSyscall = 10;
+      JudgementFailed = 11;    // Not used
+      InvalidInteraction = 12; // Not used
+      InternalError = 13;
+    }
+
+    StatusType status = 1;
+    int32 exitStatus = 2;
+    string error = 3;
+    uint64 time = 4;
+    uint64 runTime = 8;
+    uint64 procPeak = 10;
+    uint64 memory = 5;
+    map<string, bytes> files = 6;
+    map<string, string> fileIDs = 7;
+    repeated FileError fileError = 9;
+  }
+  string requestID = 1;
+  repeated Result results = 2;
+  string error = 3;
+}
+
+enum OneStopStatusType {
+  CompileError = 0;
+  WrongAnswer = 1;
+  Accepted = 2;
+  TimeLimitExceeded = 3;
+  MemoryLimitExceeded = 4;
+  RuntimeError = 5;
+  SystemError = 6;
+}
+
+message OneStopProgress {
+  enum ProgressType {
+    Compiling = 0;
+    Judging = 1;
+  }
+  ProgressType type = 1;
+  string message = 2;
+}
+
+message OneStopJudgeResponse {
+  message Result {
+    message Point {
+      OneStopStatusType status = 1;
+      uint64 time = 2;
+      uint64 memory = 3;
+      string checkerOutput = 4;
+      int32 exitCode = 5;
+    }
+
+    google.protobuf.Timestamp judgeTime = 1;
+    OneStopStatusType status = 2;
+    string stderr = 3;
+    uint64 time = 4;
+    uint64 memory = 5;
+    repeated Point points = 6;
+    string error = 7;
+  }
+
+  oneof response {
+    Result result = 1;
+    OneStopProgress progress = 2;
+  }
+}
+
+message OneStopTestResponse {
+  message Result {
+    OneStopStatusType status = 1;
+    string stderr = 2;
+    uint64 time = 3;
+    uint64 memory = 4;
+    string error = 5;
+    string userInput = 6;
+    string userOutput = 7;
+    string expectedOutput = 8;
+  }
+
+  oneof response {
+    Result result = 1;
+    OneStopProgress progress = 2;
+  }
+}

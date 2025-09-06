@@ -1,0 +1,125 @@
+edition = "2023";
+
+package judgec;
+
+option features.field_presence = IMPLICIT;
+option go_package = "github.com/zhouyusd/judgec";
+option features.(pb.go).api_level = API_OPAQUE;
+
+import "google/protobuf/empty.proto";
+import "google/protobuf/go_features.proto";
+
+message Request {
+  message LocalFile {string src = 1;}
+
+  message MemoryFile {bytes content = 1;}
+
+  message CachedFile {string fileID = 1;}
+
+  message PipeCollector {
+    string name = 1;
+    int64 max = 2;
+    bool pipe = 3;
+  }
+
+  message File {
+    oneof file {
+      LocalFile local = 1;
+      MemoryFile memory = 2;
+      CachedFile cached = 3;
+      PipeCollector pipe = 4;
+
+      // streamIn only valid in streaming RPC
+      google.protobuf.Empty streamIn = 5;
+
+      // streamOut only valid in streaming RPC
+      google.protobuf.Empty streamOut = 6;
+    }
+  }
+
+  message CmdType {
+    repeated string args = 1;
+    repeated string env = 2;
+    repeated File files = 3;
+    bool tty = 13;
+
+    uint64 cpuTimeLimit = 4;
+    uint64 clockTimeLimit = 5;
+    uint64 memoryLimit = 6;
+    uint64 stackLimit = 12;
+    uint64 procLimit = 7;
+    uint64 cpuRateLimit = 15;
+    string cpuSetLimit = 17;
+    bool dataSegmentLimit = 16;
+    bool addressSpaceLimit = 19;
+
+    map<string, File> copyIn = 8;
+    map<string, string> symlinks = 18;
+
+    repeated CmdCopyOutFile copyOut = 9;
+    repeated CmdCopyOutFile copyOutCached = 10;
+    string copyOutDir = 11;
+    uint64 copyOutMax = 14;
+  }
+
+  message CmdCopyOutFile {
+    string name = 1;
+    bool optional = 2;
+  }
+
+  message PipeMap {
+    message PipeIndex {
+      int32 index = 1;
+      int32 fd = 2;
+    }
+
+    PipeIndex in = 1;
+    PipeIndex out = 2;
+    bool proxy = 3;
+    string name = 4;
+    uint64 max = 5;
+  }
+
+  string requestID = 1;
+  repeated CmdType cmd = 2;
+  repeated PipeMap pipeMapping = 3;
+}
+
+message LanguageConfig {
+  string compileCommand = 1;
+  repeated string compileEnvs = 2;
+  string runCommand = 3;
+  repeated string runEnvs = 4;
+  string srcName = 5;
+  string exeName = 6;
+}
+
+message OneStopJudgeRequest {
+  message Testcase {
+    string inputFilePath = 1;
+    string ansFilePath = 2;
+  }
+
+  string code = 1;
+  LanguageConfig lang = 2;
+  string checkerCode = 3;
+  LanguageConfig checkerLang = 4;
+  uint64 timeLimit = 5;
+  uint64 memoryLimit = 6;
+  uint64 stackLimit = 7;
+  string streamIn = 8; // 输入流(stdin或文件输入)
+  string streamOut = 9; // 输出流(stdout或文件输出)
+  repeated Testcase testcases = 10;
+}
+
+message OneStopTestRequest {
+  string code = 1;
+  LanguageConfig lang = 2;
+  uint64 timeLimit = 3;
+  uint64 memoryLimit = 4;
+  uint64 stackLimit = 5;
+  string streamIn = 6; // 输入流
+  string streamOut = 7; // 输出流
+  string inputContent = 8; // 输入内容
+  string outputContent = 9; // 预期输出内容
+}
