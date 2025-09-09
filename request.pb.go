@@ -239,19 +239,17 @@ func (b0 LanguageConfig_builder) Build() *LanguageConfig {
 }
 
 type OneStopJudgeRequest struct {
-	state                  protoimpl.MessageState           `protogen:"opaque.v1"`
-	xxx_hidden_Code        string                           `protobuf:"bytes,1,opt,name=code"`
-	xxx_hidden_Lang        *LanguageConfig                  `protobuf:"bytes,2,opt,name=lang"`
-	xxx_hidden_CheckerCode string                           `protobuf:"bytes,3,opt,name=checkerCode"`
-	xxx_hidden_CheckerLang *LanguageConfig                  `protobuf:"bytes,4,opt,name=checkerLang"`
-	xxx_hidden_TimeLimit   uint64                           `protobuf:"varint,5,opt,name=timeLimit"`
-	xxx_hidden_MemoryLimit uint64                           `protobuf:"varint,6,opt,name=memoryLimit"`
-	xxx_hidden_StackLimit  uint64                           `protobuf:"varint,7,opt,name=stackLimit"`
-	xxx_hidden_StreamIn    string                           `protobuf:"bytes,8,opt,name=streamIn"`
-	xxx_hidden_StreamOut   string                           `protobuf:"bytes,9,opt,name=streamOut"`
-	xxx_hidden_Testcases   *[]*OneStopJudgeRequest_Testcase `protobuf:"bytes,10,rep,name=testcases"`
-	unknownFields          protoimpl.UnknownFields
-	sizeCache              protoimpl.SizeCache
+	state                   protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_Code         string                 `protobuf:"bytes,1,opt,name=code"`
+	xxx_hidden_Lang         *LanguageConfig        `protobuf:"bytes,2,opt,name=lang"`
+	xxx_hidden_TimeLimit    uint64                 `protobuf:"varint,3,opt,name=timeLimit"`
+	xxx_hidden_MemoryLimit  uint64                 `protobuf:"varint,4,opt,name=memoryLimit"`
+	xxx_hidden_StackLimit   uint64                 `protobuf:"varint,5,opt,name=stackLimit"`
+	xxx_hidden_StreamIn     string                 `protobuf:"bytes,6,opt,name=streamIn"`
+	xxx_hidden_StreamOut    string                 `protobuf:"bytes,7,opt,name=streamOut"`
+	xxx_hidden_TestcaseHash string                 `protobuf:"bytes,8,opt,name=testcaseHash"`
+	unknownFields           protoimpl.UnknownFields
+	sizeCache               protoimpl.SizeCache
 }
 
 func (x *OneStopJudgeRequest) Reset() {
@@ -293,20 +291,6 @@ func (x *OneStopJudgeRequest) GetLang() *LanguageConfig {
 	return nil
 }
 
-func (x *OneStopJudgeRequest) GetCheckerCode() string {
-	if x != nil {
-		return x.xxx_hidden_CheckerCode
-	}
-	return ""
-}
-
-func (x *OneStopJudgeRequest) GetCheckerLang() *LanguageConfig {
-	if x != nil {
-		return x.xxx_hidden_CheckerLang
-	}
-	return nil
-}
-
 func (x *OneStopJudgeRequest) GetTimeLimit() uint64 {
 	if x != nil {
 		return x.xxx_hidden_TimeLimit
@@ -342,13 +326,11 @@ func (x *OneStopJudgeRequest) GetStreamOut() string {
 	return ""
 }
 
-func (x *OneStopJudgeRequest) GetTestcases() []*OneStopJudgeRequest_Testcase {
+func (x *OneStopJudgeRequest) GetTestcaseHash() string {
 	if x != nil {
-		if x.xxx_hidden_Testcases != nil {
-			return *x.xxx_hidden_Testcases
-		}
+		return x.xxx_hidden_TestcaseHash
 	}
-	return nil
+	return ""
 }
 
 func (x *OneStopJudgeRequest) SetCode(v string) {
@@ -357,14 +339,6 @@ func (x *OneStopJudgeRequest) SetCode(v string) {
 
 func (x *OneStopJudgeRequest) SetLang(v *LanguageConfig) {
 	x.xxx_hidden_Lang = v
-}
-
-func (x *OneStopJudgeRequest) SetCheckerCode(v string) {
-	x.xxx_hidden_CheckerCode = v
-}
-
-func (x *OneStopJudgeRequest) SetCheckerLang(v *LanguageConfig) {
-	x.xxx_hidden_CheckerLang = v
 }
 
 func (x *OneStopJudgeRequest) SetTimeLimit(v uint64) {
@@ -387,8 +361,8 @@ func (x *OneStopJudgeRequest) SetStreamOut(v string) {
 	x.xxx_hidden_StreamOut = v
 }
 
-func (x *OneStopJudgeRequest) SetTestcases(v []*OneStopJudgeRequest_Testcase) {
-	x.xxx_hidden_Testcases = &v
+func (x *OneStopJudgeRequest) SetTestcaseHash(v string) {
+	x.xxx_hidden_TestcaseHash = v
 }
 
 func (x *OneStopJudgeRequest) HasLang() bool {
@@ -398,34 +372,21 @@ func (x *OneStopJudgeRequest) HasLang() bool {
 	return x.xxx_hidden_Lang != nil
 }
 
-func (x *OneStopJudgeRequest) HasCheckerLang() bool {
-	if x == nil {
-		return false
-	}
-	return x.xxx_hidden_CheckerLang != nil
-}
-
 func (x *OneStopJudgeRequest) ClearLang() {
 	x.xxx_hidden_Lang = nil
-}
-
-func (x *OneStopJudgeRequest) ClearCheckerLang() {
-	x.xxx_hidden_CheckerLang = nil
 }
 
 type OneStopJudgeRequest_builder struct {
 	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
 
-	Code        string
-	Lang        *LanguageConfig
-	CheckerCode string
-	CheckerLang *LanguageConfig
-	TimeLimit   uint64
-	MemoryLimit uint64
-	StackLimit  uint64
-	StreamIn    string
-	StreamOut   string
-	Testcases   []*OneStopJudgeRequest_Testcase
+	Code         string
+	Lang         *LanguageConfig
+	TimeLimit    uint64
+	MemoryLimit  uint64
+	StackLimit   uint64
+	StreamIn     string
+	StreamOut    string
+	TestcaseHash string
 }
 
 func (b0 OneStopJudgeRequest_builder) Build() *OneStopJudgeRequest {
@@ -434,14 +395,12 @@ func (b0 OneStopJudgeRequest_builder) Build() *OneStopJudgeRequest {
 	_, _ = b, x
 	x.xxx_hidden_Code = b.Code
 	x.xxx_hidden_Lang = b.Lang
-	x.xxx_hidden_CheckerCode = b.CheckerCode
-	x.xxx_hidden_CheckerLang = b.CheckerLang
 	x.xxx_hidden_TimeLimit = b.TimeLimit
 	x.xxx_hidden_MemoryLimit = b.MemoryLimit
 	x.xxx_hidden_StackLimit = b.StackLimit
 	x.xxx_hidden_StreamIn = b.StreamIn
 	x.xxx_hidden_StreamOut = b.StreamOut
-	x.xxx_hidden_Testcases = &b.Testcases
+	x.xxx_hidden_TestcaseHash = b.TestcaseHash
 	return m0
 }
 
@@ -456,6 +415,7 @@ type OneStopTestRequest struct {
 	xxx_hidden_StreamOut     string                 `protobuf:"bytes,7,opt,name=streamOut"`
 	xxx_hidden_InputContent  string                 `protobuf:"bytes,8,opt,name=inputContent"`
 	xxx_hidden_OutputContent string                 `protobuf:"bytes,9,opt,name=outputContent"`
+	xxx_hidden_TestcaseHash  string                 `protobuf:"bytes,10,opt,name=testcaseHash"`
 	unknownFields            protoimpl.UnknownFields
 	sizeCache                protoimpl.SizeCache
 }
@@ -548,6 +508,13 @@ func (x *OneStopTestRequest) GetOutputContent() string {
 	return ""
 }
 
+func (x *OneStopTestRequest) GetTestcaseHash() string {
+	if x != nil {
+		return x.xxx_hidden_TestcaseHash
+	}
+	return ""
+}
+
 func (x *OneStopTestRequest) SetCode(v string) {
 	x.xxx_hidden_Code = v
 }
@@ -584,6 +551,10 @@ func (x *OneStopTestRequest) SetOutputContent(v string) {
 	x.xxx_hidden_OutputContent = v
 }
 
+func (x *OneStopTestRequest) SetTestcaseHash(v string) {
+	x.xxx_hidden_TestcaseHash = v
+}
+
 func (x *OneStopTestRequest) HasLang() bool {
 	if x == nil {
 		return false
@@ -607,6 +578,7 @@ type OneStopTestRequest_builder struct {
 	StreamOut     string
 	InputContent  string
 	OutputContent string
+	TestcaseHash  string
 }
 
 func (b0 OneStopTestRequest_builder) Build() *OneStopTestRequest {
@@ -622,6 +594,7 @@ func (b0 OneStopTestRequest_builder) Build() *OneStopTestRequest {
 	x.xxx_hidden_StreamOut = b.StreamOut
 	x.xxx_hidden_InputContent = b.InputContent
 	x.xxx_hidden_OutputContent = b.OutputContent
+	x.xxx_hidden_TestcaseHash = b.TestcaseHash
 	return m0
 }
 
@@ -1827,77 +1800,6 @@ func (b0 Request_PipeMap_PipeIndex_builder) Build() *Request_PipeMap_PipeIndex {
 	return m0
 }
 
-type OneStopJudgeRequest_Testcase struct {
-	state                    protoimpl.MessageState `protogen:"opaque.v1"`
-	xxx_hidden_InputFilePath string                 `protobuf:"bytes,1,opt,name=inputFilePath"`
-	xxx_hidden_AnsFilePath   string                 `protobuf:"bytes,2,opt,name=ansFilePath"`
-	unknownFields            protoimpl.UnknownFields
-	sizeCache                protoimpl.SizeCache
-}
-
-func (x *OneStopJudgeRequest_Testcase) Reset() {
-	*x = OneStopJudgeRequest_Testcase{}
-	mi := &file_request_proto_msgTypes[15]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *OneStopJudgeRequest_Testcase) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*OneStopJudgeRequest_Testcase) ProtoMessage() {}
-
-func (x *OneStopJudgeRequest_Testcase) ProtoReflect() protoreflect.Message {
-	mi := &file_request_proto_msgTypes[15]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-func (x *OneStopJudgeRequest_Testcase) GetInputFilePath() string {
-	if x != nil {
-		return x.xxx_hidden_InputFilePath
-	}
-	return ""
-}
-
-func (x *OneStopJudgeRequest_Testcase) GetAnsFilePath() string {
-	if x != nil {
-		return x.xxx_hidden_AnsFilePath
-	}
-	return ""
-}
-
-func (x *OneStopJudgeRequest_Testcase) SetInputFilePath(v string) {
-	x.xxx_hidden_InputFilePath = v
-}
-
-func (x *OneStopJudgeRequest_Testcase) SetAnsFilePath(v string) {
-	x.xxx_hidden_AnsFilePath = v
-}
-
-type OneStopJudgeRequest_Testcase_builder struct {
-	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
-
-	InputFilePath string
-	AnsFilePath   string
-}
-
-func (b0 OneStopJudgeRequest_Testcase_builder) Build() *OneStopJudgeRequest_Testcase {
-	m0 := &OneStopJudgeRequest_Testcase{}
-	b, x := &b0, m0
-	_, _ = b, x
-	x.xxx_hidden_InputFilePath = b.InputFilePath
-	x.xxx_hidden_AnsFilePath = b.AnsFilePath
-	return m0
-}
-
 var File_request_proto protoreflect.FileDescriptor
 
 const file_request_proto_rawDesc = "" +
@@ -1980,24 +1882,18 @@ const file_request_proto_rawDesc = "" +
 	"runCommand\x12\x18\n" +
 	"\arunEnvs\x18\x04 \x03(\tR\arunEnvs\x12\x18\n" +
 	"\asrcName\x18\x05 \x01(\tR\asrcName\x12\x18\n" +
-	"\aexeName\x18\x06 \x01(\tR\aexeName\"\xe3\x03\n" +
+	"\aexeName\x18\x06 \x01(\tR\aexeName\"\x93\x02\n" +
 	"\x13OneStopJudgeRequest\x12\x12\n" +
 	"\x04code\x18\x01 \x01(\tR\x04code\x12*\n" +
-	"\x04lang\x18\x02 \x01(\v2\x16.judgec.LanguageConfigR\x04lang\x12 \n" +
-	"\vcheckerCode\x18\x03 \x01(\tR\vcheckerCode\x128\n" +
-	"\vcheckerLang\x18\x04 \x01(\v2\x16.judgec.LanguageConfigR\vcheckerLang\x12\x1c\n" +
-	"\ttimeLimit\x18\x05 \x01(\x04R\ttimeLimit\x12 \n" +
-	"\vmemoryLimit\x18\x06 \x01(\x04R\vmemoryLimit\x12\x1e\n" +
+	"\x04lang\x18\x02 \x01(\v2\x16.judgec.LanguageConfigR\x04lang\x12\x1c\n" +
+	"\ttimeLimit\x18\x03 \x01(\x04R\ttimeLimit\x12 \n" +
+	"\vmemoryLimit\x18\x04 \x01(\x04R\vmemoryLimit\x12\x1e\n" +
 	"\n" +
-	"stackLimit\x18\a \x01(\x04R\n" +
+	"stackLimit\x18\x05 \x01(\x04R\n" +
 	"stackLimit\x12\x1a\n" +
-	"\bstreamIn\x18\b \x01(\tR\bstreamIn\x12\x1c\n" +
-	"\tstreamOut\x18\t \x01(\tR\tstreamOut\x12B\n" +
-	"\ttestcases\x18\n" +
-	" \x03(\v2$.judgec.OneStopJudgeRequest.TestcaseR\ttestcases\x1aR\n" +
-	"\bTestcase\x12$\n" +
-	"\rinputFilePath\x18\x01 \x01(\tR\rinputFilePath\x12 \n" +
-	"\vansFilePath\x18\x02 \x01(\tR\vansFilePath\"\xb8\x02\n" +
+	"\bstreamIn\x18\x06 \x01(\tR\bstreamIn\x12\x1c\n" +
+	"\tstreamOut\x18\a \x01(\tR\tstreamOut\x12\"\n" +
+	"\ftestcaseHash\x18\b \x01(\tR\ftestcaseHash\"\xdc\x02\n" +
 	"\x12OneStopTestRequest\x12\x12\n" +
 	"\x04code\x18\x01 \x01(\tR\x04code\x12*\n" +
 	"\x04lang\x18\x02 \x01(\v2\x16.judgec.LanguageConfigR\x04lang\x12\x1c\n" +
@@ -2009,54 +1905,53 @@ const file_request_proto_rawDesc = "" +
 	"\bstreamIn\x18\x06 \x01(\tR\bstreamIn\x12\x1c\n" +
 	"\tstreamOut\x18\a \x01(\tR\tstreamOut\x12\"\n" +
 	"\finputContent\x18\b \x01(\tR\finputContent\x12$\n" +
-	"\routputContent\x18\t \x01(\tR\routputContentB&Z\x1agithub.com/zhouyusd/judgec\x92\x03\a\xd2>\x02\x10\x03\b\x02b\beditionsp\xe8\a"
+	"\routputContent\x18\t \x01(\tR\routputContent\x12\"\n" +
+	"\ftestcaseHash\x18\n" +
+	" \x01(\tR\ftestcaseHashB&Z\x1agithub.com/zhouyusd/judgec\x92\x03\a\xd2>\x02\x10\x03\b\x02b\beditionsp\xe8\a"
 
-var file_request_proto_msgTypes = make([]protoimpl.MessageInfo, 16)
+var file_request_proto_msgTypes = make([]protoimpl.MessageInfo, 15)
 var file_request_proto_goTypes = []any{
-	(*Request)(nil),                      // 0: judgec.Request
-	(*LanguageConfig)(nil),               // 1: judgec.LanguageConfig
-	(*OneStopJudgeRequest)(nil),          // 2: judgec.OneStopJudgeRequest
-	(*OneStopTestRequest)(nil),           // 3: judgec.OneStopTestRequest
-	(*Request_LocalFile)(nil),            // 4: judgec.Request.LocalFile
-	(*Request_MemoryFile)(nil),           // 5: judgec.Request.MemoryFile
-	(*Request_CachedFile)(nil),           // 6: judgec.Request.CachedFile
-	(*Request_PipeCollector)(nil),        // 7: judgec.Request.PipeCollector
-	(*Request_File)(nil),                 // 8: judgec.Request.File
-	(*Request_CmdType)(nil),              // 9: judgec.Request.CmdType
-	(*Request_CmdCopyOutFile)(nil),       // 10: judgec.Request.CmdCopyOutFile
-	(*Request_PipeMap)(nil),              // 11: judgec.Request.PipeMap
-	nil,                                  // 12: judgec.Request.CmdType.CopyInEntry
-	nil,                                  // 13: judgec.Request.CmdType.SymlinksEntry
-	(*Request_PipeMap_PipeIndex)(nil),    // 14: judgec.Request.PipeMap.PipeIndex
-	(*OneStopJudgeRequest_Testcase)(nil), // 15: judgec.OneStopJudgeRequest.Testcase
-	(*emptypb.Empty)(nil),                // 16: google.protobuf.Empty
+	(*Request)(nil),                   // 0: judgec.Request
+	(*LanguageConfig)(nil),            // 1: judgec.LanguageConfig
+	(*OneStopJudgeRequest)(nil),       // 2: judgec.OneStopJudgeRequest
+	(*OneStopTestRequest)(nil),        // 3: judgec.OneStopTestRequest
+	(*Request_LocalFile)(nil),         // 4: judgec.Request.LocalFile
+	(*Request_MemoryFile)(nil),        // 5: judgec.Request.MemoryFile
+	(*Request_CachedFile)(nil),        // 6: judgec.Request.CachedFile
+	(*Request_PipeCollector)(nil),     // 7: judgec.Request.PipeCollector
+	(*Request_File)(nil),              // 8: judgec.Request.File
+	(*Request_CmdType)(nil),           // 9: judgec.Request.CmdType
+	(*Request_CmdCopyOutFile)(nil),    // 10: judgec.Request.CmdCopyOutFile
+	(*Request_PipeMap)(nil),           // 11: judgec.Request.PipeMap
+	nil,                               // 12: judgec.Request.CmdType.CopyInEntry
+	nil,                               // 13: judgec.Request.CmdType.SymlinksEntry
+	(*Request_PipeMap_PipeIndex)(nil), // 14: judgec.Request.PipeMap.PipeIndex
+	(*emptypb.Empty)(nil),             // 15: google.protobuf.Empty
 }
 var file_request_proto_depIdxs = []int32{
 	9,  // 0: judgec.Request.cmd:type_name -> judgec.Request.CmdType
 	11, // 1: judgec.Request.pipeMapping:type_name -> judgec.Request.PipeMap
 	1,  // 2: judgec.OneStopJudgeRequest.lang:type_name -> judgec.LanguageConfig
-	1,  // 3: judgec.OneStopJudgeRequest.checkerLang:type_name -> judgec.LanguageConfig
-	15, // 4: judgec.OneStopJudgeRequest.testcases:type_name -> judgec.OneStopJudgeRequest.Testcase
-	1,  // 5: judgec.OneStopTestRequest.lang:type_name -> judgec.LanguageConfig
-	4,  // 6: judgec.Request.File.local:type_name -> judgec.Request.LocalFile
-	5,  // 7: judgec.Request.File.memory:type_name -> judgec.Request.MemoryFile
-	6,  // 8: judgec.Request.File.cached:type_name -> judgec.Request.CachedFile
-	7,  // 9: judgec.Request.File.pipe:type_name -> judgec.Request.PipeCollector
-	16, // 10: judgec.Request.File.streamIn:type_name -> google.protobuf.Empty
-	16, // 11: judgec.Request.File.streamOut:type_name -> google.protobuf.Empty
-	8,  // 12: judgec.Request.CmdType.files:type_name -> judgec.Request.File
-	12, // 13: judgec.Request.CmdType.copyIn:type_name -> judgec.Request.CmdType.CopyInEntry
-	13, // 14: judgec.Request.CmdType.symlinks:type_name -> judgec.Request.CmdType.SymlinksEntry
-	10, // 15: judgec.Request.CmdType.copyOut:type_name -> judgec.Request.CmdCopyOutFile
-	10, // 16: judgec.Request.CmdType.copyOutCached:type_name -> judgec.Request.CmdCopyOutFile
-	14, // 17: judgec.Request.PipeMap.in:type_name -> judgec.Request.PipeMap.PipeIndex
-	14, // 18: judgec.Request.PipeMap.out:type_name -> judgec.Request.PipeMap.PipeIndex
-	8,  // 19: judgec.Request.CmdType.CopyInEntry.value:type_name -> judgec.Request.File
-	20, // [20:20] is the sub-list for method output_type
-	20, // [20:20] is the sub-list for method input_type
-	20, // [20:20] is the sub-list for extension type_name
-	20, // [20:20] is the sub-list for extension extendee
-	0,  // [0:20] is the sub-list for field type_name
+	1,  // 3: judgec.OneStopTestRequest.lang:type_name -> judgec.LanguageConfig
+	4,  // 4: judgec.Request.File.local:type_name -> judgec.Request.LocalFile
+	5,  // 5: judgec.Request.File.memory:type_name -> judgec.Request.MemoryFile
+	6,  // 6: judgec.Request.File.cached:type_name -> judgec.Request.CachedFile
+	7,  // 7: judgec.Request.File.pipe:type_name -> judgec.Request.PipeCollector
+	15, // 8: judgec.Request.File.streamIn:type_name -> google.protobuf.Empty
+	15, // 9: judgec.Request.File.streamOut:type_name -> google.protobuf.Empty
+	8,  // 10: judgec.Request.CmdType.files:type_name -> judgec.Request.File
+	12, // 11: judgec.Request.CmdType.copyIn:type_name -> judgec.Request.CmdType.CopyInEntry
+	13, // 12: judgec.Request.CmdType.symlinks:type_name -> judgec.Request.CmdType.SymlinksEntry
+	10, // 13: judgec.Request.CmdType.copyOut:type_name -> judgec.Request.CmdCopyOutFile
+	10, // 14: judgec.Request.CmdType.copyOutCached:type_name -> judgec.Request.CmdCopyOutFile
+	14, // 15: judgec.Request.PipeMap.in:type_name -> judgec.Request.PipeMap.PipeIndex
+	14, // 16: judgec.Request.PipeMap.out:type_name -> judgec.Request.PipeMap.PipeIndex
+	8,  // 17: judgec.Request.CmdType.CopyInEntry.value:type_name -> judgec.Request.File
+	18, // [18:18] is the sub-list for method output_type
+	18, // [18:18] is the sub-list for method input_type
+	18, // [18:18] is the sub-list for extension type_name
+	18, // [18:18] is the sub-list for extension extendee
+	0,  // [0:18] is the sub-list for field type_name
 }
 
 func init() { file_request_proto_init() }
@@ -2078,7 +1973,7 @@ func file_request_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_request_proto_rawDesc), len(file_request_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   16,
+			NumMessages:   15,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

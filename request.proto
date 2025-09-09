@@ -95,21 +95,14 @@ message LanguageConfig {
 }
 
 message OneStopJudgeRequest {
-  message Testcase {
-    string inputFilePath = 1;
-    string ansFilePath = 2;
-  }
-
   string code = 1;
   LanguageConfig lang = 2;
-  string checkerCode = 3;
-  LanguageConfig checkerLang = 4;
-  uint64 timeLimit = 5;
-  uint64 memoryLimit = 6;
-  uint64 stackLimit = 7;
-  string streamIn = 8; // 输入流(stdin或文件输入)
-  string streamOut = 9; // 输出流(stdout或文件输出)
-  repeated Testcase testcases = 10;
+  uint64 timeLimit = 3;
+  uint64 memoryLimit = 4;
+  uint64 stackLimit = 5;
+  string streamIn = 6; // 输入流(stdin或文件输入)
+  string streamOut = 7; // 输出流(stdout或文件输出)
+  string testcaseHash = 8; // 测试数据哈希(测试数据zip包含testcase, checker, generator, validator, interactor, standard)
 }
 
 message OneStopTestRequest {
@@ -122,4 +115,5 @@ message OneStopTestRequest {
   string streamOut = 7; // 输出流
   string inputContent = 8; // 输入内容
   string outputContent = 9; // 预期输出内容
+  string testcaseHash = 10; // 测试数据哈希(若存在标程则给出标程输出否则返回outputContent)
 }
